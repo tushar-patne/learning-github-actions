@@ -43,6 +43,13 @@ jobs:
             kill "$(cat app.pid)" || true
           fi
 
+      - name: Upload app log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-log
+          path: app.log
+
   build-secondary:
     needs: build
     runs-on: ubuntu-latest
@@ -75,3 +82,10 @@ jobs:
           if [ -f app.pid ]; then
             kill "$(cat app.pid)" || true
           fi
+
+      - name: Upload app log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-log-secondary
+          path: app.log
